@@ -63,7 +63,7 @@ extension IETF.RFC.`9114`.Field.Section {
     func checkAuthority(over scheme: IETF.RFC.`3986`.URI.Scheme?) throws(IETF.RFC.`9114`.Error) {
         guard let scheme, scheme.isHTTP else { return }
         let authority = fields.first { $0.name == IETF.RFC.`9113`.Field.Pseudo.authority.name }?.value
-        let hosts = fields.filter { $0.name == "host" }.map(\.value)
+        let hosts = fields.filter { $0.name == "host" }.map { $0.value }
         guard let named = authority ?? hosts.first else {
             throw IETF.RFC.`9114`.Error(.missing(.authority))
         }
