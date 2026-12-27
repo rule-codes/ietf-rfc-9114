@@ -127,7 +127,7 @@ struct `IETF.RFC.9114.Field.Section Tests` {
     @Test
     func `HTTP3 rules hold when fields are written`() throws {
         let control = try HTTP2.Request(HTTP3.Field.Section(Self.head)).control
-        let request = HTTP2.Request(control: control, headers: [try HTTP.Field(name: "x", value: "a\u{01}")])
+        let request = HTTP2.Request(control: control, headers: [HTTP.Field(name: try HTTP.Field.Name("x"), value: .init(unchecked: "a\u{01}"))])
         #expect(throws: HTTP3.Error(.value("a\u{01}", name: "x"))) { try HTTP3.Field.Section(request) }
         let nameless = HTTP2.Request(
             control: .resource(method: .get, scheme: .https, authority: nil, path: .asterisk)
@@ -142,7 +142,7 @@ struct `IETF.RFC.9114.Field.Section Tests` {
 
     @Test
     func `a response and trailers with another control character are not written`() throws {
-        let field = try HTTP.Field(name: "x", value: "a\u{01}b")
+        let field = HTTP.Field(name: try HTTP.Field.Name("x"), value: .init(unchecked: "a\u{01}b"))
         let response = HTTP.Message.Response<Never>(status: .ok, headers: [field])
         #expect(throws: HTTP3.Error(.value("a\u{01}b", name: "x"))) { try HTTP3.Field.Section(response) }
         #expect(throws: HTTP3.Error(.value("a\u{01}b", name: "x"))) {
