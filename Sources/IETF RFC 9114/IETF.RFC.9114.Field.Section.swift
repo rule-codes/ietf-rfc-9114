@@ -53,10 +53,7 @@ extension IETF.RFC.`9114`.Field.Section {
 
     func checkValues() throws(IETF.RFC.`9114`.Error) {
         for field in fields where field.value.utf8.contains(where: Self.isControl) {
-            guard let name = IETF.RFC.`9113`.Field.Pseudo(name: field.name) else {
-                throw IETF.RFC.`9114`.Error(.value(field.value, name: field.name))
-            }
-            throw IETF.RFC.`9114`.Error(.invalid(name, value: field.value))
+            throw IETF.RFC.`9114`.Error(.value(field.value, name: field.name))
         }
     }
 
